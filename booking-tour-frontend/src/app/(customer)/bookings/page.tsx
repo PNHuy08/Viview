@@ -1,0 +1,1 @@
+import MyBookings from "@/features/bookings/components/MyBookings";export default function BookingsPage(){return <main className="container section"><div className="section-head"><div><h2>Đơn đặt tour của tôi</h2><p>Dữ liệu từ GET /api/users/me/bookings</p></div></div><MyBookings/></main>}

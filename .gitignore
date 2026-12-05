@@ -1,0 +1,70 @@
+# Legacy / unused backend directory
+/backend/
+
+# Maven
+booking-tour-backend/target/
+**/target/
+
+# ========================================
+# Dependencies
+# ========================================
+node_modules/
+
+mockup-admin/
+
+# TypeScript incremental build cache
+booking-tour-frontend/tsconfig.tsbuildinfo
+
+# ========================================
+# Next.js
+# ========================================
+.next/
+out/
+
+# ========================================
+# Build output
+# ========================================
+dist/
+build/
+
+# ========================================
+# Environment variables
+# ========================================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Allow example environment files
+!.env.example
+
+# ========================================
+# Logs
+# ========================================
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+booking-tour-frontend/tsconfig.tsbuildinfo
+
+# ========================================
+# OS
+# ========================================
+.DS_Store
+Thumbs.db
+
+# ========================================
+# IDE / Editor
+# ========================================
+.vscode/
+.idea/
+
+# ========================================
+# Temporary files
+# ========================================
+*.tmp
+*.temp
+
+# fe
+booking-tour-frontend/tsconfig.tsbuildinfo

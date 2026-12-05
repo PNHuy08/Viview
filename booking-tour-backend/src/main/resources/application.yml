@@ -1,0 +1,66 @@
+spring:
+  config:
+    import: optional:file:../.env[.properties]
+    
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: none
+    database-platform: org.hibernate.dialect.MySQLDialect
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    encoding: UTF-8
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+    validate-on-migrate: false
+
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 3MB
+
+  app:
+    jwt:
+      secret: ${JWT_SECRET}
+      access-token-expiration: 900000
+      refresh-token-expiration: 604800000
+    cors:
+      allowed-origins: http://localhost:3000
+    client:
+      verify-email-url: ${VERIFY_EMAIL_URL:http://localhost:3000/verify-email}
+    r2:
+      endpoint: ${R2_ENDPOINT}
+      access-key: ${R2_ACCESS_KEY_ID}
+      secret-key: ${R2_SECRET_ACCESS_KEY}
+      bucket: ${R2_BUCKET}
+      public-base-url: ${R2_PUBLIC_BASE_URL}
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail:
+        debug: true
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+stripe:
+  secret-key: ${STRIPE_SECRET}
+  success-url: ${PAYMENT_SUCCESS}
+  cancel-url: ${PAYMENT_CANCEL:http://localhost:3000/payments/cancel}
+  webhook-secret: ${STRIPE_WEBHOOK_SECRET:}
+
+
+logging:
+  level:
+    org.springframework.security: DEBUG

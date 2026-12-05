@@ -1,0 +1,3 @@
+INSERT INTO user_roles (name)
+SELECT 'CUSTOMER'
+WHERE NOT EXISTS (SELECT 1 FROM user_roles WHERE name = 'CUSTOMER');
